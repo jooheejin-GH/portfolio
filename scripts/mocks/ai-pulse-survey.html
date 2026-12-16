@@ -1,0 +1,137 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>AI pulse survey mock</title>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Cover mock for the portfolio (1440x800). Made-up departments and counts only, no real
+     responses or headcount: the layout follows the admin results page of the AI pulse survey. -->
+<style>
+:root{--bg:#F4F7F6;--surface:#fff;--surface-2:#EDF2F1;--ink:#1D2B2A;--muted:#5C6E6B;--border:#DCE4E2;
+      --accent:#0E6E6B;--accent-soft:#DDEBEA;--good:#2E7D4F;--good-soft:#DFF0E5;--bad:#B3402F;--shadow:0 1px 3px rgba(29,43,42,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:800px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Anuphan",Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{width:1280px;margin:0 auto;padding:40px 0 0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:600}
+h1{font-size:30px;line-height:1.3;margin-top:2px}
+.actions{display:flex;gap:8px;align-items:center}
+.sel{background:#fff;border:1px solid var(--border);border-radius:8px;padding:7px 34px 7px 12px;font-size:14px;position:relative;white-space:nowrap}
+.sel::after{content:"";position:absolute;right:13px;top:14px;border:5px solid transparent;border-top-color:var(--muted)}
+.btn{border-radius:8px;padding:7px 14px;font-size:14px;font-weight:600;white-space:nowrap;border:1px solid var(--accent);color:var(--accent);background:transparent}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.notice{margin-top:18px;border-left:3px solid var(--good);background:var(--good-soft);padding:8px 14px;border-radius:0 8px 8px 0;font-size:14px;display:flex;justify-content:space-between}
+.notice span{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow)}
+.stat .lbl{font-size:13.5px;color:var(--muted)}
+.stat .fig{font-size:34px;font-weight:700;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat .fig small{font-size:15px;font-weight:600;color:var(--muted)}
+.stat .note{font-size:12.5px;color:var(--muted);margin-top:2px}
+.cols{display:grid;grid-template-columns:390px 1.18fr 1fr;gap:16px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow)}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:8px}
+.head h2{font-size:15.5px;line-height:1.4}
+.head .pts{font-size:12px;color:var(--muted);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:11.5px;color:var(--muted);text-align:left;font-weight:600;padding:5px 6px;border-bottom:1px solid var(--border);white-space:nowrap}
+th.sorted::after{content:" ↓"}
+td{padding:12px 6px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hover td{background:var(--accent-soft)}
+.rate{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.rate i{display:block;width:54px;height:7px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.rate i b{display:block;height:100%;background:var(--accent)}
+.hbar{display:grid;grid-template-columns:128px 1fr 74px;gap:10px;align-items:center;padding:7px 0}
+.hbar .t{font-size:13.5px;line-height:1.3}
+.hbar .track{display:block;height:11px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.hbar .fill{display:block;height:100%;background:var(--accent);opacity:.5;border-radius:99px}
+.hbar.top .fill{opacity:1}
+.hbar .v{font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.hbar .v b{font-size:13.5px;color:var(--ink)}
+.sub{margin-top:9px;border-top:1px solid var(--border);padding-top:8px;font-size:13px;font-weight:600;color:var(--accent)}
+.mx{margin-top:4px}
+.mx th{font-size:11px;text-align:right;padding:4px 5px;white-space:nowrap;line-height:1.3;vertical-align:bottom}
+.mx th:first-child{text-align:left}
+.mx td{font-size:13px;padding:7px 5px;text-align:right;font-variant-numeric:tabular-nums}
+.mx td:first-child{text-align:left;white-space:nowrap}
+td:first-child{white-space:nowrap}
+.mx td.hot{background:var(--accent-soft);font-weight:700}
+.story{margin-top:9px;border-top:1px solid var(--border);padding-top:8px}
+.story .k{font-size:13px;font-weight:600;color:var(--accent);display:flex;justify-content:space-between}
+.story .k span{color:var(--muted);font-weight:400;font-size:12px}
+.story p{border-left:3px solid var(--accent);padding:1px 0 1px 10px;margin-top:6px;font-size:13px;line-height:1.5}
+.story p small{display:block;color:var(--muted);font-size:11.5px}
+</style></head><body>
+<div class="wrap">
+ <div class="top">
+  <div>
+   <p class="eyebrow">ผู้ดูแล · แบบสำรวจการใช้ AI</p>
+   <h1>ผลแบบสำรวจ "ตอนนี้คุณใช้ AI ยังไง"</h1>
+  </div>
+  <div class="actions">
+   <span class="sel">แบบสำรวจการใช้ AI รอบ 1 · เปิดอยู่ · 186 คน</span>
+   <span class="sel">ทุกฝ่าย</span>
+   <span class="btn danger">ปิดรอบ</span>
+   <span class="btn">ส่งออก CSV</span>
+   <span class="btn">ลองทำ (ไม่บันทึก)</span>
+  </div>
+ </div>
+ <div class="notice">เปิดรับคำตอบอยู่ ตั้งแต่ 16/12/2026 09:00<span>พนักงานตอบได้คนละ 1 ครั้ง แก้ได้จนปิดรอบ</span></div>
+
+ <div class="stats">
+  <div class="stat"><div class="lbl">ตอบแล้ว</div><div class="fig">186 <small>/ 320 คน</small></div><div class="note">58% ของพนักงาน · ณ วันเปิดรอบ</div></div>
+  <div class="stat"><div class="lbl">ใช้ AI อย่างน้อยสัปดาห์ละครั้ง</div><div class="fig">64%</div><div class="note">119 จาก 186 คนที่ตอบ</div></div>
+  <div class="stat"><div class="lbl">บอกว่า AI ช่วยงานได้ดี–มาก</div><div class="fig">71%</div><div class="note">122 จาก 172 คนที่ใช้ AI</div></div>
+  <div class="stat"><div class="lbl">เรื่องเล่า (ข้อ 7)</div><div class="fig">42 <small>เรื่อง</small></div><div class="note">ดูทั้งหมดท้ายหน้า</div></div>
+ </div>
+
+ <div class="cols">
+  <div class="card">
+   <div class="head"><h2>อัตราการตอบรายฝ่าย</h2><span class="pts">คลิกแถว = ดูผลฝ่ายนั้น</span></div>
+   <table>
+    <thead><tr><th>ฝ่าย</th><th class="num">พนักงาน</th><th class="num">ตอบแล้ว</th><th class="num sorted">อัตราการตอบ</th></tr></thead>
+    <tbody>
+     <tr class="hover"><td>ฝ่ายการตลาด</td><td class="num">41</td><td class="num">34</td><td class="num"><span class="rate"><i><b style="width:83%"></b></i>83%</span></td></tr>
+     <tr><td>ฝ่ายบัญชีและการเงิน</td><td class="num">52</td><td class="num">38</td><td class="num"><span class="rate"><i><b style="width:73%"></b></i>73%</span></td></tr>
+     <tr><td>ฝ่ายบริหารพื้นที่เช่า</td><td class="num">40</td><td class="num">27</td><td class="num"><span class="rate"><i><b style="width:68%"></b></i>68%</span></td></tr>
+     <tr><td>ฝ่ายบุคคล</td><td class="num">19</td><td class="num">12</td><td class="num"><span class="rate"><i><b style="width:63%"></b></i>63%</span></td></tr>
+     <tr><td>ฝ่ายไอที</td><td class="num">15</td><td class="num">9</td><td class="num"><span class="rate"><i><b style="width:60%"></b></i>60%</span></td></tr>
+     <tr><td>ฝ่ายปฏิบัติการ</td><td class="num">57</td><td class="num">25</td><td class="num"><span class="rate"><i><b style="width:44%"></b></i>44%</span></td></tr>
+     <tr><td>ฝ่ายอาคารสถานที่</td><td class="num">96</td><td class="num">41</td><td class="num"><span class="rate"><i><b style="width:43%"></b></i>43%</span></td></tr>
+    </tbody>
+   </table>
+  </div>
+
+  <div class="card">
+   <div class="head"><h2>1. ปีนี้ โดยเฉลี่ยแล้วคุณใช้ AI บ่อยแค่ไหน</h2><span class="pts">186 คน</span></div>
+   <div class="hbar"><span class="t">ไม่เคยใช้</span><span class="track"><span class="fill" style="width:26%"></span></span><span class="v"><b>14</b> · 8%</span></div>
+   <div class="hbar top"><span class="t">นานๆ ครั้ง</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="v"><b>53</b> · 28%</span></div>
+   <div class="hbar"><span class="t">สัปดาห์ละ 1–2 ครั้ง</span><span class="track"><span class="fill" style="width:96%"></span></span><span class="v"><b>51</b> · 27%</span></div>
+   <div class="hbar"><span class="t">เกือบทุกวันทำงาน</span><span class="track"><span class="fill" style="width:75%"></span></span><span class="v"><b>40</b> · 22%</span></div>
+   <div class="hbar"><span class="t">ทุกวัน หลายครั้ง</span><span class="track"><span class="fill" style="width:53%"></span></span><span class="v"><b>28</b> · 15%</span></div>
+   <div class="sub">▾ แยกตามฝ่าย</div>
+   <table class="mx">
+    <thead><tr><th>ฝ่าย</th><th>ไม่เคย</th><th>นานๆ<br>ครั้ง</th><th>สัปดาห์ละ<br>1–2</th><th>เกือบ<br>ทุกวัน</th><th>ทุกวัน<br>หลายครั้ง</th></tr></thead>
+    <tbody>
+     <tr><td>ฝ่ายการตลาด</td><td>1</td><td>6</td><td>9</td><td class="hot">10</td><td>8</td></tr>
+     <tr><td>ฝ่ายบัญชีและการเงิน</td><td>2</td><td>11</td><td class="hot">12</td><td>8</td><td>5</td></tr>
+     <tr><td>ฝ่ายอาคารสถานที่</td><td>7</td><td class="hot">17</td><td>9</td><td>5</td><td>3</td></tr>
+    </tbody>
+   </table>
+  </div>
+
+  <div class="card">
+   <div class="head"><h2>3. ใช้กับงานแบบไหน</h2><span class="pts">เลือกได้หลายข้อ · เฉพาะผู้ที่ใช้ AI 172 คน</span></div>
+   <div class="hbar top"><span class="t">เขียน/อีเมล</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="v"><b>118</b> · 69%</span></div>
+   <div class="hbar"><span class="t">หาข้อมูล</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="v"><b>104</b> · 60%</span></div>
+   <div class="hbar"><span class="t">สรุปเอกสาร/ประชุม</span><span class="track"><span class="fill" style="width:74%"></span></span><span class="v"><b>87</b> · 51%</span></div>
+   <div class="hbar"><span class="t">แปลภาษา</span><span class="track"><span class="fill" style="width:56%"></span></span><span class="v"><b>66</b> · 38%</span></div>
+   <div class="hbar"><span class="t">ไอเดีย/วางแผน</span><span class="track"><span class="fill" style="width:52%"></span></span><span class="v"><b>61</b> · 35%</span></div>
+   <div class="hbar"><span class="t">ตัวเลข/ตาราง</span><span class="track"><span class="fill" style="width:36%"></span></span><span class="v"><b>43</b> · 25%</span></div>
+   <div class="hbar"><span class="t">ภาพ/วิดีโอ</span><span class="track"><span class="fill" style="width:26%"></span></span><span class="v"><b>31</b> · 18%</span></div>
+   <div class="story">
+    <div class="k">เรื่องเล่าล่าสุด<span>42 เรื่อง · ค้นได้</span></div>
+    <p>ใช้ AI ร่างสรุปประชุมประจำสัปดาห์ จากเดิมนั่งพิมพ์ครึ่งชั่วโมง ตอนนี้แก้นิดหน่อยก็ส่งได้<small>ฝ่ายบัญชีและการเงิน · ใช้เกือบทุกวัน</small></p>
+   </div>
+  </div>
+ </div>
+</div>
+</body></html>
